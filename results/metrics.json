@@ -1,0 +1,45 @@
+{
+  "dataset": "Wisconsin Diagnostic Breast Cancer (scikit-learn bundled copy)",
+  "n_samples": 569,
+  "n_features_total": 30,
+  "n_selected_features": 5,
+  "selected_features": [
+    "smoothness_mean",
+    "texture_worst",
+    "perimeter_worst",
+    "smoothness_worst",
+    "concavity_worst"
+  ],
+  "test_size": 0.25,
+  "stratified_split": true,
+  "random_state": 42,
+  "selection_cv_folds": 5,
+  "selection_scoring": "accuracy",
+  "selection_estimator": {
+    "name": "RandomForestClassifier",
+    "n_estimators": 30,
+    "random_state": 42
+  },
+  "final_estimator": {
+    "name": "RandomForestClassifier",
+    "n_estimators": 1000,
+    "max_depth": 4,
+    "random_state": 42
+  },
+  "label_mapping": {
+    "0": "benign (B)",
+    "1": "malignant (M)"
+  },
+  "selected_features_model": {
+    "train_accuracy": 0.9812206572769953,
+    "test_accuracy": 0.972027972027972,
+    "train_balanced_accuracy": 0.9748427672955975,
+    "test_balanced_accuracy": 0.9622641509433962
+  },
+  "all_features_model": {
+    "train_accuracy": 0.9882629107981221,
+    "test_accuracy": 0.958041958041958,
+    "train_balanced_accuracy": 0.9842767295597484,
+    "test_balanced_accuracy": 0.9433962264150944
+  }
+}
