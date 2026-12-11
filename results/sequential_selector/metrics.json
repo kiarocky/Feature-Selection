@@ -1,0 +1,58 @@
+{
+  "dataset": "Wisconsin Diagnostic Breast Cancer (scikit-learn bundled copy)",
+  "n_samples": 569,
+  "n_features_total": 30,
+  "n_selected_features_per_direction": 5,
+  "selected_features": {
+    "forward": [
+      "concave_points_mean",
+      "symmetry_se",
+      "radius_worst",
+      "texture_worst",
+      "area_worst"
+    ],
+    "backward": [
+      "concave_points_mean",
+      "concavity_se",
+      "texture_worst",
+      "perimeter_worst",
+      "symmetry_worst"
+    ]
+  },
+  "label_mapping": {
+    "0": "benign (B)",
+    "1": "malignant (M)"
+  },
+  "test_size": 0.25,
+  "random_state": 42,
+  "selection_cv_folds": 5,
+  "selector": "StandardScaler + 5-nearest-neighbor classifier; accuracy scoring",
+  "final_model": "RandomForestClassifier(n_estimators=500, max_depth=4, class_weight='balanced')",
+  "holdout_metrics": {
+    "forward": {
+      "n_features": 5,
+      "train_accuracy": 0.9859154929577465,
+      "test_accuracy": 0.965034965034965,
+      "train_balanced_accuracy": 0.9836760652957388,
+      "test_balanced_accuracy": 0.9528301886792453
+    },
+    "backward": {
+      "n_features": 5,
+      "train_accuracy": 0.9906103286384976,
+      "test_accuracy": 0.951048951048951,
+      "train_balanced_accuracy": 0.9874213836477987,
+      "test_balanced_accuracy": 0.9378406708595388
+    },
+    "all_features": {
+      "n_features": 30,
+      "train_accuracy": 0.9906103286384976,
+      "test_accuracy": 0.965034965034965,
+      "train_balanced_accuracy": 0.9886933785598191,
+      "test_balanced_accuracy": 0.9567085953878407
+    }
+  },
+  "forward_backward_overlap": 2,
+  "forward_backward_jaccard": 0.25,
+  "method_note": "Selectors are fitted on training data only. The holdout set is reserved for final evaluation.",
+  "interpretation_note": "This is one seeded holdout result, not a guarantee of future performance."
+}

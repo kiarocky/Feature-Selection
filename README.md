@@ -39,3 +39,18 @@ The run writes `metrics.json`, `selected_features.csv`, and `holdout_comparison.
 ## Notebook
 
 The executed notebook is `feature_selection.ipynb`. Once published in the `kiarocky/Feature-Selection` repository, it can be opened in [Google Colab](https://colab.research.google.com/github/kiarocky/Feature-Selection/blob/main/feature_selection.ipynb).
+
+
+## Forward and backward selector comparison
+
+The later supplied Colab file, `SequentialFeatureSelector.ipynb`, contained only a scikit-learn installation cell and no feature-selection experiment. Its unmodified copy is preserved at `source/SequentialFeatureSelector_original.ipynb`. The self-contained `sequential_feature_selection.ipynb` adds a reproducible comparison of forward and backward sequential selection on the same bundled Wisconsin Diagnostic Breast Cancer dataset. It uses a 75/25 stratified split, five-fold selection CV on the training partition, a scaled 5-nearest-neighbor selection estimator, and a fixed Random Forest for the final comparison. The holdout is not used to select features.
+
+Run the added comparison locally:
+
+```bash
+python sequential_selection_directions.py
+```
+
+The default run selects five features in each direction and compares both subsets with all 30 features. It writes `results/sequential_selector/metrics.json`, `selected_features.csv`, `holdout_metrics.csv`, and `direction_comparison.png`. The recorded seed-42 holdout accuracies were 96.5% (forward), 95.1% (backward), and 96.5% (all features); balanced accuracies were 95.3%, 93.8%, and 95.7%. These are single-split results, not estimates of guaranteed future performance.
+
+Open the notebook in [Google Colab](https://colab.research.google.com/github/kiarocky/Feature-Selection/blob/main/sequential_feature_selection.ipynb). The notebook includes the code and does not depend on local files.

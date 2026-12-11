@@ -1,0 +1,11 @@
+direction,feature
+forward,concave_points_mean
+forward,symmetry_se
+forward,radius_worst
+forward,texture_worst
+forward,area_worst
+backward,concave_points_mean
+backward,concavity_se
+backward,texture_worst
+backward,perimeter_worst
+backward,symmetry_worst
